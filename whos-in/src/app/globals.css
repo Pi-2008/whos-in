@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f1226;
+  --color-panel: #181c3a;
+  --color-panel-2: #222752;
+  --color-line: #2f3566;
+  --color-accent: #7c5cff;
+  --color-accent-2: #22d3ee;
+  --color-ok: #22c55e;
+  --color-danger: #f43f5e;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body { height: 100%; }
+body { background: radial-gradient(1200px 600px at 20% -10%, #2a2470 0%, transparent 60%), var(--color-ink); color: #e8eaff; font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 2px; }
+
+/* ---------- Isometric engine ---------- */
+@keyframes iso-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes iso-pop { from { opacity: 0; transform: scale(.6) translateY(20px) } to { opacity: 1; transform: none } }
+@keyframes bin-in { from { opacity: 0; transform: scale(.7) } to { opacity: 1; transform: scale(1) } }
+.iso-float { animation: iso-float 4s ease-in-out infinite; }
+.iso-pop { animation: iso-pop .6s cubic-bezier(.2,.9,.3,1.2) both; }
+.iso-floor {
+  background-image: linear-gradient(rgba(124,92,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(124,92,255,.35) 1px, transparent 1px);
+  background-color: rgba(34,39,82,.55);
+  box-shadow: 0 0 80px rgba(124,92,255,.35), inset 0 0 60px rgba(34,211,238,.12);
+}
+@media (prefers-reduced-motion: reduce) { .iso-float, .iso-pop { animation: none } }
